@@ -1,0 +1,45 @@
+<div class="dashboard-header">
+    <h2>[BMO] Quiz Manager</h2>
+    <button class="btn-refresh" onclick="incarcaQuizuri()">[ 🔄 Refresh Lista ]</button>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card full-width">
+        <h3>➕ Adaugă Întrebare Nouă</h3>
+        
+        <div class="quiz-form">
+            
+            <div style="position: relative; margin-bottom: 25px;">
+                <input type="text" id="q-text" class="bmo-input q-title" maxlength="60" placeholder="Scrie întrebarea aici (ex: Care este capitala Franței?)..." oninput="updateCounter('q-text', 'counter-q', 60)">
+                <span id="counter-q" style="position: absolute; right: 10px; bottom: -20px; font-size: 12px; color: #888;">0/60</span>
+            </div>
+            
+            <div class="options-grid">
+                <input type="text" id="q-opt0" class="bmo-input" placeholder="Varianta 1">
+                <input type="text" id="q-opt1" class="bmo-input" placeholder="Varianta 2">
+                <input type="text" id="q-opt2" class="bmo-input" placeholder="Varianta 3">
+                <input type="text" id="q-opt3" class="bmo-input" placeholder="Varianta 4">
+            </div>
+
+            <div class="form-footer" style="margin-top: 15px;">
+                <div class="correct-answer-selector">
+                    <label>Răspunsul Corect:</label>
+                    <select id="q-ans" class="bmo-select">
+                        <option value="0">Varianta 1</option>
+                        <option value="1">Varianta 2</option>
+                        <option value="2">Varianta 3</option>
+                        <option value="3">Varianta 4</option>
+                    </select>
+                </div>
+                <button class="btn-action btn-ping submit-btn" onclick="adaugaIntrebare()">> Salvează pe SD</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card full-width">
+        <h3>📋 Baza de Date Întrebări</h3>
+        <div id="quiz-list" class="quiz-list-container">
+            <p style="opacity: 0.7;">Se încarcă întrebările de pe cardul SD...</p>
+        </div>
+    </div>
+</div>

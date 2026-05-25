@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMO Control Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="bmo-logo">
+                <h2>BMO OS</h2>
+                <span class="status">Conectat</span>
+            </div>
+            <ul class="menu">
+                <li><a href="#" onclick="navigate('./pages/dashboard.html')">Dashboard</a></li>
+                <li><a href="#" onclick="navigate('pages/quiz.html')">Quiz Manager</a></li>
+                <li><a href="#" onclick="navigate('files.html')">File Manager</a></li>
+                <li><a href="#" onclick="navigate('settings.html')">Setări Sistem</a></li>
+                <li><a href="#" onclick="navigate('audit.html')">Terminal Audit</a></li>
+            </ul>
+        </nav>
+
+        <main class="content-area" id="bmo-content">
+            <h1>Se încarcă sistemul...</h1>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

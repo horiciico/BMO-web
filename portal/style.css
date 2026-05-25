@@ -1,0 +1,311 @@
+/* --- RESETARE DE BAZĂ --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #5dbbb3; /* Turcoazul specific lui BMO */
+    color: #1e3631; /* Un verde foarte închis pentru textul de pe turcoaz */
+}
+
+/* --- STRUCTURA PRINCIPALĂ --- */
+.layout {
+    display: flex; /* Asta forțează meniul pe stânga și conținutul pe dreapta */
+    min-height: 100vh;
+}
+
+/* --- BARA LATERALĂ (MENIUL) --- */
+.sidebar {
+    width: 260px;
+    background-color: #1e3631; /* Un verde/gri foarte închis, ca ecranul stins */
+    color: #88c070;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.bmo-logo {
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 2px solid #3a5c53;
+}
+
+.bmo-logo h2 {
+    font-size: 32px;
+    color: #5dbbb3; /* Logo-ul scris cu turcoaz */
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.status {
+    font-size: 12px;
+    background-color: #88c070;
+    color: #1e3631;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.menu {
+    list-style: none; /* Ascunde punctele de la listă */
+    padding: 20px 0;
+}
+
+.menu li a {
+    display: block;
+    padding: 15px 25px;
+    color: #88c070;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    border-left: 5px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.menu li a:hover {
+    background-color: #2a4a42;
+    border-left: 5px solid #5dbbb3;
+    color: #ffffff;
+}
+
+/* --- ZONA CENTRALĂ DE CONȚINUT --- */
+.content-area {
+    flex: 1;
+    padding: 40px 60px;
+    overflow-y: auto;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #1e3631;
+}
+
+/* --- ARANJAREA CARDURILOR UNA SUB ALTA --- */
+.dashboard-grid {
+    display: flex;
+    flex-direction: column; /* Aceasta este comanda care le pune vertical! */
+    gap: 20px; /* Spațiul dintre ele */
+    max-width: 800px; /* Opțional: le limitează lățimea ca să nu pară prea alungite pe ecrane mari */
+}
+
+/* --- DESIGN CARDURI --- */
+.stat-card {
+    background-color: #1e3631; /* Fundalul închis al cardurilor */
+    color: #88c070; /* Textul verde BMO */
+    border: 2px solid #3a5c53;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateX(10px); /* Un mic efect de glisare la dreapta la trecerea mouse-ului */
+    border-color: #5dbbb3;
+}
+
+.stat-card h3 {
+    color: #5dbbb3;
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(93, 187, 179, 0.3);
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.stat-row .label {
+    opacity: 0.8;
+}
+
+.stat-row .highlight {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* --- BUTOANE --- */
+button {
+    font-family: 'Courier New', Courier, monospace;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn-refresh {
+    background-color: #1e3631;
+    color: #5dbbb3;
+    border: 2px solid #5dbbb3;
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+.btn-refresh:hover {
+    background-color: #5dbbb3;
+    color: #1e3631;
+}
+
+.actions-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-action {
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    background-color: #2a4a42;
+    color: #88c070;
+    border: 1px solid #3a5c53;
+    font-size: 16px;
+}
+
+.btn-ping:hover {
+    background-color: #5dbbb3;
+    color: #1e3631;
+    border-color: #5dbbb3;
+}
+
+.btn-danger {
+    color: #ff6b6b;
+    border-color: #6b2a2a;
+}
+
+.btn-danger:hover {
+    background-color: #ff6b6b;
+    color: #1e3631;
+    border-color: #ff6b6b;
+}
+
+
+
+
+
+
+
+
+/* --- EXTENSII PENTRU QUIZ MANAGER --- */
+
+/* Forțăm cardurile de quiz să ocupe tot rândul, nu să se împartă pe coloane */
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Stilizarea input-urilor de text */
+.bmo-input {
+    width: 100%;
+    background-color: #1e2923;
+    border: 1px solid #3a5c53;
+    color: #88c070;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+
+.bmo-input::placeholder {
+    color: #4a6b53;
+}
+
+.bmo-input:focus {
+    outline: none;
+    border-color: #5dbbb3;
+    box-shadow: 0 0 8px rgba(93, 187, 179, 0.2);
+}
+
+.q-title {
+    font-size: 18px;
+    font-weight: bold;
+    border-color: #5dbbb3;
+}
+
+/* Un grid mai mic pentru cele 4 variante de răspuns */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Bara de jos cu selectorul și butonul de salvare */
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 3px solid #88c070;
+}
+
+.bmo-select {
+    background-color: #1e2923;
+    color: #88c070;
+    border: 1px solid #3a5c53;
+    padding: 8px 10px;
+    font-family: 'Courier New', Courier, monospace;
+    border-radius: 3px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.submit-btn {
+    width: auto;
+    padding: 10px 25px;
+    background-color: #5dbbb3;
+    color: #1e3631;
+    border-color: #5dbbb3;
+}
+
+.submit-btn:hover {
+    background-color: #88c070;
+    border-color: #88c070;
+}
+
+/* Stilizarea listei de întrebări deja existente */
+.quiz-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quiz-item {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 3px solid #5dbbb3;
+}
+
+.quiz-item-title {
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.quiz-item-options span {
+    display: inline-block;
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+.quiz-item-options .correct {
+    color: #5dbbb3;
+    font-weight: bold;
+}

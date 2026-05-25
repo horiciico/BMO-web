@@ -1,0 +1,33 @@
+<div class="dashboard-header">
+    <h2>[BMO] Status Sistem</h2>
+    <button class="btn-refresh" onclick="incarcaDateDashboard()">[ 🔄 Refresh ]</button>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <h3>🧠 Procesor & RAM</h3>
+        <div class="stat-row"><span class="label">RAM Liber:</span> <span id="dash-ram" class="highlight">--</span></div>
+        <div class="stat-row"><span class="label">Uptime:</span> <span id="dash-uptime" class="highlight">--</span></div>
+        <div class="stat-row"><span class="label">Baterie:</span> <span id="dash-battery" class="highlight">--</span></div>
+    </div>
+
+    <div class="stat-card">
+        <h3>💾 Memorie SD</h3>
+        <div class="stat-row"><span class="label">Status:</span> <span id="dash-sd-status" class="highlight">--</span></div>
+        <div class="stat-row"><span class="label">Spațiu Total:</span> <span id="dash-sd-total" class="highlight">--</span></div>
+        <div class="stat-row"><span class="label">Spațiu Liber:</span> <span id="dash-sd-free" class="highlight">--</span></div>
+    </div>
+
+    <div class="stat-card">
+        <h3>📡 Conexiune</h3>
+        <div class="stat-row"><span class="label">Adresa IP:</span> <span id="dash-ip" class="highlight">--</span></div>
+        <div class="stat-row"><span class="label">Semnal WiFi:</span> <span id="dash-wifi" class="highlight">--</span></div>
+        <div class="stat-row"><span class="label">Stare:</span> <span id="dash-state" class="highlight">Control Center</span></div>
+    </div>
+
+    <div class="stat-card actions-card">
+        <h3>⚡ Acțiuni Rapide</h3>
+        <button class="btn-action btn-ping" onclick="trimiteComanda('ping')">> Ping Ecran</button>
+        <button class="btn-action btn-danger" onclick="trimiteComanda('restart')">> Restart Sistem</button>
+    </div>
+</div>
